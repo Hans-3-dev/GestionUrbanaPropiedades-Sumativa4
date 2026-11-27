@@ -1,6 +1,6 @@
 
 
-\# Gestión Urbana Propiedades
+# Gestión Urbana Propiedades
 
 
 
@@ -8,7 +8,7 @@ Proyecto académico desarrollado para la asignatura APTC106 - Taller de Desarrol
 
 
 
-\## Descripción
+## Descripción
 
 
 
@@ -16,7 +16,7 @@ Aplicación web para consultar y administrar propiedades inmobiliarias. Incluye 
 
 
 
-\## Tecnologías
+## Tecnologías
 
 
 
@@ -30,7 +30,7 @@ Aplicación web para consultar y administrar propiedades inmobiliarias. Incluye 
 
 
 
-\## Funcionalidades
+## Funcionalidades
 
 
 
@@ -46,7 +46,7 @@ Aplicación web para consultar y administrar propiedades inmobiliarias. Incluye 
 
 
 
-\## Ejecución local (Windows)
+## Ejecución local (Windows)
 
 
 
@@ -108,7 +108,7 @@ La base de datos local y el archivo .env no se incluyen en el repositorio. Las p
 
 
 
-\## Estado del proyecto
+## Estado del proyecto
 
 
 
