@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión Urbana Propiedades</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #183153;
+        }
+
+        header {
+            background: #123457;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo h2 {
+            font-size: 24px;
+        }
+
+        .logo span {
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            background: #1769c2;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 65vh;
+        }
+
+        .mensaje {
+            background: #d9fbe5;
+            color: #14532d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: #123457;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>Gestión Urbana</h2>
+            <span>PROPIEDADES</span>
+        </div>
+
+        
+<nav>
+    <a href="{% url 'lista_propiedades' %}">
+        Inicio
+    </a>
+
+    {% if request.user.is_authenticated %}
+
+        {% if request.user.is_staff %}
+            <a href="{% url 'crear_propiedad' %}">
+                Registrar propiedad
+            </a>
+        {% endif %}
+
+        <form method="POST"
+              action="{% url 'logout' %}"
+              style="margin: 0;">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    style="background: none;
+                           border: none;
+                           color: white;
+                           padding: 10px;
+                           cursor: pointer;
+                           font: inherit;">
+                Cerrar sesión
+            </button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">
+            Iniciar sesión
+        </a>
+
+    {% endif %}
+</nav>
+
+    </header>
+
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Gestión Urbana Propiedades © 2026</p>
+        <p>Sistema Web de Gestión Inmobiliaria</p>
+    </footer>
+
+</body>
+</html>

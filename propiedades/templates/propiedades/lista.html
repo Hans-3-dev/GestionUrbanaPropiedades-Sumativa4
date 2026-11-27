@@ -1,0 +1,214 @@
+
+{% extends 'propiedades/base.html' %}
+{% load formato %}
+{% load static %}
+{% block content %}
+
+<style>
+    .bienvenida {
+        background: linear-gradient(120deg, #19456e, #2876b5);
+        color: white;
+        text-align: center;
+        padding: 45px 20px;
+        border-radius: 12px;
+        margin-bottom: 35px;
+    }
+
+    .bienvenida h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .titulo-seccion {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        display: inline-block;
+        background: #1769c2;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 7px;
+        text-decoration: none;
+        border: none;
+    }
+
+    .contenedor-propiedades {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+}
+    
+
+    .tarjeta {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .tarjeta-imagen {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+    .tarjeta-sin-imagen {
+    height: 190px;
+    background: linear-gradient(135deg, #19456e, #3d90cf);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+    .tarjeta-contenido {
+        padding: 22px;
+    }
+
+    .tarjeta h3 {
+        margin-bottom: 12px;
+    }
+
+    .tarjeta p {
+        margin-bottom: 10px;
+    }
+
+    .precio {
+        color: #1769c2;
+        font-weight: bold;
+        font-size: 21px;
+    }
+
+    .acciones {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .btn-eliminar {
+        background: #b42318;
+    }
+
+    .sin-propiedades {
+        background: white;
+        padding: 45px;
+        text-align: center;
+        border-radius: 12px;
+    }
+</style>
+
+<section class="bienvenida">
+    <h1>Encuentra tu próxima propiedad</h1>
+    <p>
+        Explora nuestra selección de departamentos,
+        casas, oficinas y locales comerciales.
+    </p>
+</section>
+
+<div class="titulo-seccion">
+    <h2>Propiedades disponibles para arriendo</h2>
+
+    {% if request.user.is_staff %}
+        <a href="{% url 'crear_propiedad' %}" class="btn">
+            + Registrar propiedad
+        </a>
+    {% endif %}
+</div>
+
+{% if propiedades %}
+
+    <div class="contenedor-propiedades">
+
+        {% for propiedad in propiedades %}
+
+        <article class="tarjeta">
+
+            <div class="tarjeta-imagen">
+                {% if propiedad.tipo == 'Departamento' %}
+    <img src="{% static 'propiedades/img/departamento.jpg' %}"
+         alt="Departamento"
+         class="tarjeta-imagen">
+
+{% elif propiedad.tipo == 'Casa' %}
+    <img src="{% static 'propiedades/img/casa.jpg' %}"
+         alt="Casa"
+         class="tarjeta-imagen">
+
+{% elif propiedad.tipo == 'Oficina' %}
+    <img src="{% static 'propiedades/img/oficina.jpg' %}"
+         alt="Oficina"
+         class="tarjeta-imagen">
+
+{% else %}
+    <div class="tarjeta-sin-imagen">
+        {{ propiedad.tipo }}
+    </div>
+{% endif %}
+            </div>
+
+            <div class="tarjeta-contenido">
+
+                <h3>{{ propiedad.tipo }} en {{ propiedad.comuna }}</h3>
+
+                <p>{{ propiedad.direccion }}</p>
+
+                <p>
+                    {{ propiedad.dormitorios }} dormitorios ·
+                    {{ propiedad.banos }} baños ·
+                    {{ propiedad.superficie }} m²
+                </p>
+
+                <p class="precio">
+                    ${{ propiedad.valor_arriendo|pesos }} / mes
+                </p>
+
+                <p>
+                    Gastos comunes: ${{ propiedad.gastos_comunes|pesos }}
+                </p>
+
+                <p>
+                    Estado: <strong>{{ propiedad.estado }}</strong>
+                </p>
+
+                {% if request.user.is_staff %}
+                <div class="acciones">
+
+                    <a href="{% url 'editar_propiedad' propiedad.pk %}"
+                       class="btn">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_propiedad' propiedad.pk %}"
+                       class="btn btn-eliminar">
+                        Eliminar
+                    </a>
+
+                </div>
+                {% endif %}
+
+            </div>
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="sin-propiedades">
+        <h3>Actualmente no hay propiedades registradas.</h3>
+        <p>Agrega una propiedad para comenzar a utilizar el sistema.</p>
+    </div>
+
+{% endif %}
+
+{% endblock %}

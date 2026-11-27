@@ -1,0 +1,106 @@
+
+{% extends 'propiedades/base.html' %}
+
+{% block content %}
+
+<style>
+    .contenedor-eliminar {
+        max-width: 650px;
+        margin: 70px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .contenedor-eliminar h1 {
+        color: #b42318;
+        margin-bottom: 20px;
+    }
+
+    .contenedor-eliminar p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .detalle-propiedad {
+        background: #f0f4f8;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 25px 0;
+    }
+
+    .acciones-eliminar {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 13px 22px;
+        border-radius: 7px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-cancelar {
+        background: #1769c2;
+        color: white;
+    }
+
+    .btn-eliminar {
+        background: #b42318;
+        color: white;
+    }
+
+    .btn-eliminar:hover {
+        background: #8f1b13;
+    }
+</style>
+
+<div class="contenedor-eliminar">
+
+    <h1>Eliminar propiedad</h1>
+
+    <p>
+        ¿Estás seguro de que deseas eliminar
+        la siguiente propiedad?
+    </p>
+
+    <div class="detalle-propiedad">
+        <h2>{{ propiedad.tipo }}</h2>
+        <p>{{ propiedad.direccion }}</p>
+        <p>{{ propiedad.comuna }}</p>
+    </div>
+
+    <p>
+        <strong>Advertencia:</strong>
+        Esta acción no se puede deshacer.
+    </p>
+
+    <div class="acciones-eliminar">
+
+        <a href="{% url 'lista_propiedades' %}"
+           class="btn btn-cancelar">
+            Cancelar
+        </a>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="btn btn-eliminar">
+                Sí, eliminar propiedad
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
