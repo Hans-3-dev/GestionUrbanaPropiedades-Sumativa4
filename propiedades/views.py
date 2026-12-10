@@ -1,5 +1,6 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import JsonResponse
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 
@@ -71,3 +72,28 @@ def eliminar_propiedad(request, pk):
         'propiedad': propiedad
     })
 
+
+
+# API: Consultar propiedades desde la aplicación móvil
+def api_lista_propiedades(request):
+    propiedades = list(
+        Propiedad.objects.all()
+        .order_by('-fecha_registro')
+        .values(
+            'id',
+            'tipo',
+            'direccion',
+            'region',
+            'comuna',
+            'superficie',
+            'dormitorios',
+            'banos',
+            'estacionamientos',
+            'descripcion',
+            'valor_arriendo',
+            'gastos_comunes',
+            'estado'
+        )
+    )
+
+    return JsonResponse({'propiedades': propiedades})

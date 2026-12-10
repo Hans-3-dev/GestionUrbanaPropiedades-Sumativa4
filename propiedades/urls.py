@@ -29,4 +29,7 @@ urlpatterns = [
     path('editar/<int:pk>/', views.editar_propiedad, name='editar_propiedad'),
 
     path('eliminar/<int:pk>/', views.eliminar_propiedad, name='eliminar_propiedad'),
+
+     # API para la aplicación móvil Ionic
+    path('api/propiedades/', views.api_lista_propiedades, name='api_lista_propiedades'),  
 ]
